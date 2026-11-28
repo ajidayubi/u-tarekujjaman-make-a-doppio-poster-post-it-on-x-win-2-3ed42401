@@ -3,7 +3,7 @@
 [![rank](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/ajidayubi/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/rank.svg)](https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401)
 [![reward](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/ajidayubi/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/reward.svg)](https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401)
 
-Make an original poster about Doppio — an AI note taker for meetings, classes and calls — and post it on X. The post with the most engagement (likes + reposts + quotes) wins the full $2 USDC. The poster (`doppio-poster.png`, 1200×675) was drawn from scratch with PIL: "The meeting ends. Your notes are done." — AI note taker in 60+ languages, even Bangla + English mid-sentence, no bot joins, audio never stored. Try free at heydoppio.com.
+Make an original poster about Doppio — an AI note taker for meetings, classes and calls — and post it on X. The post with the most engagement (likes + reposts + quotes) wins the full $2 USDC. The poster (`doppio-poster.png`, 1200×675) was drawn from scratch with PIL, carrying Doppio's official logo mark (from heydoppio.com) beside the Doppio wordmark: "The meeting ends. Your notes are done." — AI note taker in 60+ languages, even Bangla + English mid-sentence, no bot joins, audio never stored. Try free at heydoppio.com.
 
 ## The post
 
