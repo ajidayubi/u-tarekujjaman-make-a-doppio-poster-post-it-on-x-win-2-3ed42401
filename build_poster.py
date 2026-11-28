@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Build doppio-poster.png (1200x675) for the Doppio make.fun bounty.
 
-Original design, drawn from scratch with PIL + system fonts (Noto Sans).
-No downloaded assets, no copied logo. Copy uses only the facts from the
-bounty brief as given in the task: AI note taker for meetings, classes and
-calls; 60+ languages incl. Bangla-English mid-sentence; no bot joins.
+Design drawn from scratch with PIL + system fonts (Noto Sans), except the
+Doppio logo mark itself, which is the OFFICIAL logo from heydoppio.com:
+geometry/colors copied exactly from https://heydoppio.com/icon.svg
+(viewBox 0 0 100 100; disk1 (42,46) r26 #3B2C56; disk2 (62,58) r22
+#F0664A; lens = intersection in #F4A47E). The site's own JSON-LD
+declares the same mark as its logo (apple-icon.png). The wordmark text
+"Doppio" next to the mark reproduces the site's brand lockup. Copy uses
+only the facts from the bounty brief: AI note taker for meetings, classes
+and calls; 60+ languages incl. Bangla-English mid-sentence; no bot joins.
 """
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 W, H = 1200, 675
 BOLD = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
@@ -14,6 +19,36 @@ REG = "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
 
 def font(path, size):
     return ImageFont.truetype(path, size)
+
+def doppio_mark(px):
+    """Official Doppio logo mark, drawn with the exact geometry/colors of
+    heydoppio.com/icon.svg, supersampled 4x then downscaled for smooth
+    edges. Returns an RGBA square of px x px."""
+    S = 4
+    big = Image.new("RGBA", (100 * S, 100 * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+
+    def disk(cx, cy, r, fill):
+        d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S],
+                  fill=fill)
+
+    disk(42, 46, 26, (59, 44, 86, 255))      # #3B2C56
+    disk(62, 58, 22, (240, 102, 74, 255))    # #F0664A
+    # lens = intersection of the two disks, in #F4A47E (as the SVG's
+    # clipPath does: peach circle2 clipped to disk1)
+    m1 = Image.new("L", (100 * S, 100 * S), 0)
+    ImageDraw.Draw(m1).ellipse([(42 - 26) * S, (46 - 26) * S,
+                                (42 + 26) * S, (46 + 26) * S], fill=255)
+    m2 = Image.new("L", (100 * S, 100 * S), 0)
+    ImageDraw.Draw(m2).ellipse([(62 - 22) * S, (58 - 22) * S,
+                                (62 + 22) * S, (58 + 22) * S], fill=255)
+    inter = ImageChops.multiply(m1, m2)
+    lens = Image.new("RGBA", (100 * S, 100 * S), (0, 0, 0, 0))
+    ImageDraw.Draw(lens).ellipse([(62 - 22) * S, (58 - 22) * S,
+                                  (62 + 22) * S, (58 + 22) * S],
+                                 fill=(244, 164, 126, 255))
+    big = Image.composite(lens, big, inter)
+    return big.resize((px, px), Image.LANCZOS)
 
 # --- background: deep violet diagonal gradient (own palette) ---
 img = Image.new("RGB", (W, H))
@@ -52,13 +87,10 @@ x0 = 72
 # eyebrow
 d.text((x0, 58), "MEETINGS  ·  CLASSES  ·  CALLS", font=font(BOLD, 26),
        fill=(255, 170, 140))
-# wordmark: original text wordmark (not the official logo)
-d.text((x0, 92), "Doppio", font=font(BOLD, 118), fill=CREAM)
-# small audio-bars motif next to wordmark (own mark: 3 rising bars)
-bx, by = 560, 150
-for i, h in enumerate((34, 58, 84)):
-    d.rounded_rectangle([bx + i * 22, by + 84 - h, bx + i * 22 + 13, by + 84],
-                        radius=6, fill=CORAL if i == 2 else (255, 170, 140))
+# official logo lockup: logo mark + "Doppio" wordmark (as on heydoppio.com)
+mark = doppio_mark(140)
+img.paste(mark, (x0, 92), mark)
+d.text((x0 + 164, 92), "Doppio", font=font(BOLD, 118), fill=CREAM)
 
 # headline
 d.text((x0, 268), "The meeting ends.", font=font(BOLD, 56), fill=CREAM)
