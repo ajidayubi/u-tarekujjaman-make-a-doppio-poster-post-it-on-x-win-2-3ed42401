@@ -7,7 +7,7 @@ Make an original poster about Doppio — an AI note taker for meetings, classes 
 
 ## The post
 
-One post from the public X account @hrtfxstc, carrying the poster image and the exact caption in `POST-TEXT.txt` (137 characters, including the required phrase `AI note taker in 60+ languages. No bot joins. Try free: heydoppio.com/?ref=makefun @heydoppio` and the play code `makefun-plum-field-coast`). Score = likes + reposts + quotes on that post, read after entries close (30 Nov 2026 00:00 WIB).
+One post from the public X account @Stuca08, carrying the poster image and the exact caption in `POST-TEXT.txt` (137 characters, including the required phrase `AI note taker in 60+ languages. No bot joins. Try free: heydoppio.com/?ref=makefun @heydoppio` and the play code `makefun-plum-field-coast`). Score = likes + reposts + quotes on that post, read after entries close (30 Nov 2026 00:00 WIB).
 
 ## The program
 
