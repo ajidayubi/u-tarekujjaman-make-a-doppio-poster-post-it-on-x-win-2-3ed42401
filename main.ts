@@ -3,7 +3,7 @@
 // Node 22, standard library only, no network.
 //
 // The entry is the X post itself, not this code: one post from the public X
-// account @hrtfxstc, carrying the poster image (doppio-poster.png) and the
+// account @Stuca08, carrying the poster image (doppio-poster.png) and the
 // exact caption in POST-TEXT.txt, including the required phrase
 // "AI note taker in 60+ languages. No bot joins. Try free:
 // heydoppio.com/?ref=makefun @heydoppio" and this account's play code
